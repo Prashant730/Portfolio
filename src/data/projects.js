@@ -3,7 +3,7 @@ export const projects = [
     id: 'bidmaster',
     title: 'BidMaster',
     featured: true,
-    image: '/Screenshot 2026-03-13 150223.png',
+    image: '/bidmaster-preview.jpg',
     shortDesc:
       'Real-time auction platform with live bidding, role-based access, and admin controls.',
     tech: [
@@ -35,7 +35,7 @@ export const projects = [
     id: 'birdnet',
     title: 'BirdNet',
     featured: false,
-    image: '/Screenshot 2026-03-13 150234.png',
+    image: '/birdnet-preview.jpg',
     shortDesc:
       'Production website for a real business with responsive design and SEO optimization.',
     tech: ['React', 'Vite', 'Tailwind CSS'],
@@ -58,7 +58,7 @@ export const projects = [
     id: 'career-guidance',
     title: 'Career Guidance Platform',
     featured: false,
-    image: '/Screenshot 2026-03-13 150242.png',
+    image: '/career-guidance-preview.jpg',
     shortDesc:
       'Skill-based career recommendation system with role-based dashboards.',
     tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
@@ -81,7 +81,7 @@ export const projects = [
     id: 'learning-tutor',
     title: 'Learning Tutor',
     featured: false,
-    image: '/Screenshot 2026-03-13 150311.png',
+    image: '/learning-tutor-preview.png',
     shortDesc: 'Frontend learning platform for tutor-student interaction.',
     tech: ['JavaScript', 'HTML', 'CSS'],
     problem:
