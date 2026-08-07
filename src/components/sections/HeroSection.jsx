@@ -1,36 +1,10 @@
+import Lanyard from './Lanyard';
+
 export default function HeroSection({ hasProfileImage, setHasProfileImage, setProfileEnlarged, scrollToSection }) {
   return (
-    <section className="py-12 sm:py-16 lg:py-20 xl:py-24 flex flex-col sm:flex-row gap-10 sm:gap-5 items-center justify-between animate-fade-in-up" aria-labelledby="hero-title">
+    <section className="pb-12 sm:pb-16 lg:pb-20 xl:pb-24 pt-2 sm:pt-4 lg:pt-6 flex flex-col sm:flex-row gap-10 sm:gap-5 items-center justify-between animate-fade-in-up" aria-labelledby="hero-title">
       <div className="w-full sm:flex-1 sm:max-w-[600px] lg:max-w-[700px]">
-        <div className="mb-5">
-          {hasProfileImage ? (
-            <button
-              onClick={() => setProfileEnlarged(true)}
-              className="p-0 border-none bg-transparent cursor-pointer transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4 rounded-full"
-              aria-label="Click to enlarge profile photo"
-            >
-              <img
-                src="/picture.jpg"
-                alt="Profile photo"
-                className="w-[150px] h-[150px] sm:w-[180px] sm:h-[180px] lg:w-[200px] lg:h-[200px] rounded-full object-cover shadow-[0_0_0_3px_var(--bg-secondary),0_0_0_5px_var(--accent),0_10px_15px_-3px_rgba(0,0,0,0.1)] transition-transform duration-300"
-                onError={() => setHasProfileImage(false)}
-              />
-            </button>
-          ) : (
-            <button
-              onClick={() => setProfileEnlarged(true)}
-              className="p-0 border-none bg-transparent cursor-pointer transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4 rounded-full"
-              aria-label="Click to enlarge profile photo"
-            >
-              <div
-                className="w-[150px] h-[150px] sm:w-[180px] sm:h-[180px] lg:w-[200px] lg:h-[200px] rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-hover)] flex items-center justify-center text-4xl font-bold text-white dark:text-zinc-900 shadow-[0_0_0_3px_var(--bg-secondary),0_0_0_5px_var(--accent),0_10px_15px_-3px_rgba(0,0,0,0.1)] transition-transform duration-300"
-                aria-hidden="true"
-              >
-                <span>PK</span>
-              </div>
-            </button>
-          )}
-        </div>
+
         <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-2">
           <span className="bg-gradient-to-r from-[var(--text-primary)] via-green-600 to-emerald-500 dark:via-green-400 dark:to-emerald-400 bg-clip-text text-transparent">Prashant Kumar</span>
         </h1>
@@ -58,39 +32,9 @@ export default function HeroSection({ hasProfileImage, setHasProfileImage, setPr
           </button>
         </div>
       </div>
-      <figure className="developer-animation" aria-hidden="true">
-        <div className="developer">
-          <div className="developer__head">
-            <span className="developer__eye developer__eye--left"></span>
-            <span className="developer__eye developer__eye--right"></span>
-            <span className="developer__glasses"></span>
-            <span className="developer__smile"></span>
-          </div>
-          <div className="developer__body">
-            <span className="developer__tie"></span>
-          </div>
-          <div className="developer__arm developer__arm--left"></div>
-          <div className="developer__arm developer__arm--right"></div>
-          <div className="developer__laptop">
-            <span className="developer__screen">
-              <span className="developer__code developer__code--1"></span>
-              <span className="developer__code developer__code--2"></span>
-              <span className="developer__code developer__code--3"></span>
-            </span>
-            <span className="developer__keyboard"></span>
-          </div>
-          <div className="developer__legs">
-            <span className="developer__leg developer__leg--left"></span>
-            <span className="developer__leg developer__leg--right"></span>
-          </div>
-          <div className="developer__shadow"></div>
-        </div>
-        <div className="floating-icons">
-          <span className="floating-icon floating-icon--react">&lt;/&gt;</span>
-          <span className="floating-icon floating-icon--js">JS</span>
-          <span className="floating-icon floating-icon--git">⚙</span>
-        </div>
-      </figure>
+      <div className="w-full lg:w-1/2 h-[400px] sm:h-[500px] lg:h-[650px] relative z-10 flex justify-center items-center" aria-hidden="true">
+        <Lanyard position={[0, 0, 14]} gravity={[0, -40, 0]} frontImage="/picture.jpg" bandColor="#16a34a" />
+      </div>
     </section>
   )
 }
