@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { 
   Terminal, 
@@ -203,7 +203,7 @@ Opening full resume modal...`
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="rounded-2xl border border-white/10 bg-[#090d16]/95 backdrop-blur-2xl shadow-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
+          className="rounded-2xl border border-white/10 bg-[#090d16]/95 shadow-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
         >
           {/* Terminal Title Bar */}
           <div className="px-4 py-3 bg-[#060910] border-b border-white/[0.08] flex items-center justify-between">

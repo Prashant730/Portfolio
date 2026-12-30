@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Code2, 
@@ -23,7 +23,7 @@ const SkillsOrbit3D = React.lazy(() => import("../3d/SkillsOrbit3D"));
 
 function SkillsOrbitFallback() {
   return (
-    <div className="relative w-full h-[520px] sm:h-[620px] lg:h-[680px] rounded-3xl bg-[#070b16]/90 border border-white/10 backdrop-blur-2xl shadow-2xl flex flex-col items-center justify-center gap-4 text-center p-6">
+    <div className="relative w-full h-[520px] sm:h-[620px] lg:h-[680px] rounded-3xl bg-[#070b16]/90 border border-white/10 shadow-2xl flex flex-col items-center justify-center gap-4 text-center p-6">
       <div className="relative w-20 h-20 flex items-center justify-center">
         <div className="absolute inset-0 rounded-full border-2 border-rose-500/30 border-t-rose-500 animate-spin" />
         <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-cyan-400 opacity-80 blur-[2px] animate-pulse" />

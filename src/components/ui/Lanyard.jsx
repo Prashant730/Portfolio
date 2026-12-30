@@ -1,5 +1,5 @@
-﻿/* eslint-disable react/no-unknown-property */
-import { useEffect, useMemo, useRef, useState } from 'react';
+/* eslint-disable react/no-unknown-property */
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, extend, useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei';
 import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint } from '@react-three/rapier';
@@ -51,55 +51,69 @@ export default function Lanyard({
     return () => reducedMotionQuery.removeEventListener('change', updatePowerMode);
   }, []);
 
+  // Pause rendering and physics while the card is off screen
+  const wrapperRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting));
+    io.observe(wrapperRef.current);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className={`lanyard-wrapper ${className}`}>
+    <div ref={wrapperRef} className={`lanyard-wrapper ${className}`}>
       <Canvas
+        frameloop={isVisible ? 'always' : 'never'}
         camera={{ position: position, fov: fov }}
         dpr={[1, isLowPower || isMobile ? 1 : 1.25]}
         gl={{ alpha: transparent, antialias: !isLowPower && !isMobile, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)}
       >
-        <ambientLight intensity={Math.PI * 1.3} />
-        <Physics gravity={gravity} timeStep={isMobile || isLowPower ? 1 / 30 : 1 / 60}>
-          <Band
-            isMobile={isMobile}
-            frontImage={frontImage}
-            backImage={backImage}
-            imageFit={imageFit}
-            lanyardImage={lanyardImage}
-            lanyardWidth={lanyardWidth}
-          />
-        </Physics>
-        <Environment blur={0.75}>
-          <Lightformer
-            intensity={2.5}
-            color="#ff3b69"
-            position={[0, -1, 5]}
-            rotation={[0, 0, Math.PI / 3]}
-            scale={[100, 0.1, 1]}
-          />
-          <Lightformer
-            intensity={3.5}
-            color="#00f0ff"
-            position={[-1, -1, 1]}
-            rotation={[0, 0, Math.PI / 3]}
-            scale={[100, 0.1, 1]}
-          />
-          <Lightformer
-            intensity={3.5}
-            color="#ffffff"
-            position={[1, 1, 1]}
-            rotation={[0, 0, Math.PI / 3]}
-            scale={[100, 0.1, 1]}
-          />
-          <Lightformer
-            intensity={9}
-            color="#8b5cf6"
-            position={[-10, 0, 14]}
-            rotation={[0, Math.PI / 2, Math.PI / 3]}
-            scale={[100, 10, 1]}
-          />
-        </Environment>
+        {/* Keeps loading inside the canvas, so the WebGL context is not reset */}
+        <Suspense fallback={null}>
+          <ambientLight intensity={Math.PI * 1.3} />
+          <Physics paused={!isVisible} gravity={gravity} timeStep={isMobile || isLowPower ? 1 / 30 : 1 / 60}>
+            <Band
+              isMobile={isMobile}
+              frontImage={frontImage}
+              backImage={backImage}
+              imageFit={imageFit}
+              lanyardImage={lanyardImage}
+              lanyardWidth={lanyardWidth}
+            />
+          </Physics>
+          <Environment blur={0.75}>
+            <Lightformer
+              intensity={2.5}
+              color="#ff3b69"
+              position={[0, -1, 5]}
+              rotation={[0, 0, Math.PI / 3]}
+              scale={[100, 0.1, 1]}
+            />
+            <Lightformer
+              intensity={3.5}
+              color="#00f0ff"
+              position={[-1, -1, 1]}
+              rotation={[0, 0, Math.PI / 3]}
+              scale={[100, 0.1, 1]}
+            />
+            <Lightformer
+              intensity={3.5}
+              color="#ffffff"
+              position={[1, 1, 1]}
+              rotation={[0, 0, Math.PI / 3]}
+              scale={[100, 0.1, 1]}
+            />
+            <Lightformer
+              intensity={9}
+              color="#8b5cf6"
+              position={[-10, 0, 14]}
+              rotation={[0, Math.PI / 2, Math.PI / 3]}
+              scale={[100, 10, 1]}
+            />
+          </Environment>
+        </Suspense>
       </Canvas>
     </div>
   );
@@ -216,7 +230,7 @@ function Band({
         const clampedDistance = Math.max(0.1, Math.min(1, ref.current.lerped.distanceTo(ref.current.translation())));
         ref.current.lerped.lerp(
           ref.current.translation(),
-          delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed))
+          Math.min(1, delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed)))
         );
       });
       curve.points[0].copy(j3.current.translation());

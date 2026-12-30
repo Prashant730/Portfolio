@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 export default function SkillsOrbit3D({
@@ -390,7 +390,7 @@ export default function SkillsOrbit3D({
   }, [skillsList, selectedCategory, activeSkill]);
 
   return (
-    <div className="relative w-full h-[520px] sm:h-[620px] lg:h-[680px] rounded-3xl bg-[#070b16]/90 border border-white/10 backdrop-blur-2xl shadow-2xl overflow-hidden select-none">
+    <div className="relative w-full h-[520px] sm:h-[620px] lg:h-[680px] rounded-3xl bg-[#070b16]/90 border border-white/10 shadow-2xl overflow-hidden select-none">
       {/* 3D WebGL Canvas */}
       <div ref={containerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 

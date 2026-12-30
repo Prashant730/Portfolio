@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { 
   ArrowRight, 
@@ -12,7 +12,7 @@ import {
   Download, 
   ExternalLink 
 } from "lucide-react";
-import Lanyard from "../ui/Lanyard";
+const Lanyard = React.lazy(() => import("../ui/Lanyard"));
 import DecryptedText from "../ui/DecryptedText";
 import ShinyText from "../ui/ShinyText";
 import MagneticButton from "../ui/MagneticButton";
@@ -128,6 +128,7 @@ export default function HeroSection({ onOpenResume }) {
           >
             {/* React Bits 3D Lanyard Canvas */}
             <div className="relative w-full h-[600px] sm:h-[680px] flex items-center justify-center">
+              <React.Suspense fallback={null}>
               <Lanyard
                 position={[0, 0, 18]}
                 gravity={[0, -35, 0]}
@@ -138,6 +139,7 @@ export default function HeroSection({ onOpenResume }) {
                 lanyardImage="/lanyard.png"
                 lanyardWidth={1.2}
               />
+              </React.Suspense>
             </div>
           </motion.div>
 
